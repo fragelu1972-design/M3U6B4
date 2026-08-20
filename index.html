@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unidad 1 - Bloque 4: Relación de Conceptos y Clasificaciones</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .header-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #004d40;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        h1 {
+            color: #004d40;
+            margin: 0;
+            font-size: 24px;
+        }
+        #cronometro {
+            background-color: #e0f2f1;
+            color: #004d40;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 16px;
+            border: 1px solid #00796b;
+        }
+        .question {
+            margin-bottom: 20px;
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            border-radius: 6px;
+        }
+        .question p {
+            font-weight: bold;
+        }
+        .options label {
+            display: block;
+            margin: 8px 0;
+            cursor: pointer;
+        }
+        .justificacion {
+            display: none;
+            margin-top: 10px;
+            padding: 10px;
+            background-color: #e0f2f1;
+            border-left: 4px solid #00796b;
+            font-size: 14px;
+            color: #004d40;
+        }
+        .btn-container {
+            text-align: center;
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+        button {
+            background-color: #00796b;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background-color: #004d40;
+        }
+        button.btn-reset {
+            background-color: #c62828;
+        }
+        button.btn-reset:hover {
+            background-color: #8e0000;
+        }
+        #resultado {
+            background-color: #e0f2f1;
+            border: 2px solid #00796b;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 30px;
+            text-align: center;
+            font-size: 18px;
+            color: #004d40;
+            display: none;
+        }
+        #resultado h3 {
+            margin-top: 0;
+            color: #004d40;
+        }
+        .stats-grid {
+            display: flex;
+            justify-style: space-around;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+        .stat-item span {
+            display: block;
+            font-size: 22px;
+            margin-top: 5px;
+        }
+        .stat-aciertos { color: #2e7d32; }
+        .stat-fallos { color: #c62828; }
+        .stat-blanco { color: #f57f17; }
+        
+        .correct {
+            border: 1px solid #2e7d32;
+            background-color: #e8f5e9;
+        }
+        .incorrect {
+            border: 1px solid #c62828;
+            background-color: #ffebee;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header-flex">
+        <h1>Unidad 1 - Bloque 4</h1>
+        <div id="cronometro">⏱️ 00:00</div>
+    </div>
+    
+    <form id="quizForm">
+        <!-- P1 -->
+        <div class="question" data-answer="b" id="q1">
+            <p>1. ¿Cómo se clasifican formalmente los tipos de seguridad dentro de un establecimiento hotelero según su ámbito de actuación?</p>
+            <div class="options">
+                <label><input type="radio" name="p1" value="a"> a) Seguridad preventiva y seguridad curativa.</label>
+                <label><input type="radio" name="p1" value="b"> b) Seguridad pasiva y seguridad activa.</label>
+                <label><input type="radio" name="p1" value="c"> c) Seguridad interna y seguridad externa.</label>
+                <label><input type="radio" name="p1" value="d"> d) Seguridad operativa y seguridad estratégica.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> La seguridad en un establecimiento de alojamiento se clasifica en dos grandes grupos: seguridad pasiva y seguridad activa.</div>
+        </div>
+
+        <!-- P2 -->
+        <div class="question" data-answer="b" id="q2">
+            <p>2. Relacione el concepto de "Seguridad pasiva" con su función correspondiente:</p>
+            <div class="options">
+                <label><input type="radio" name="p2" value="a"> a) Analiza los mecanismos necesarios para anticiparse y evitar riesgos en zonas determinadas.</label>
+                <label><input type="radio" name="p2" value="b"> b) Se encarga de estudiar los accidentes más frecuentes y buscar los motivos para detectar medidas que los eviten.</label>
+                <label><input type="radio" name="p2" value="c"> c) Elimina directamente el riesgo aislando las calderas del hotel.</label>
+                <label><input type="radio" name="p2" value="d"> d) Se ocupa exclusivamente de la contratación de pólizas de seguros de responsabilidad civil.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> La seguridad pasiva se define como la encargada de estudiar los accidentes más frecuentes, buscar sus motivos y detectar las medidas para evitarlos.</div>
+        </div>
+
+        <!-- P3 -->
+        <div class="question" data-answer="b" id="q3">
+            <p>3. Relacione el concepto de "Seguridad activa" con su función correspondiente:</p>
+            <div class="options">
+                <label><input type="radio" name="p3" value="a"> a) Se encarga de analizar los accidentes que han ocurrido y ver cómo evitarlos.</label>
+                <label><input type="radio" name="p3" value="b"> b) Se encarga de anticiparse a posibles accidentes, analizando los mecanismos necesarios para evitar riesgos en determinadas zonas.</label>
+                <label><input type="radio" name="p3" value="c"> c) Se encarga únicamente del control de acceso a las piscinas colectivas.</label>
+                <label><input type="radio" name="p3" value="d"> d) Se encarga del diseño del plan de autoprotección según la Orden de 1984.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> La seguridad activa se encarga de anticiparse a los posibles accidentes, analizando los mecanismos necesarios para evitar riesgos en determinadas zonas.</div>
+        </div>
+
+        <!-- P4 -->
+        <div class="question" data-answer="b" id="q4">
+            <p>4. Dentro de las formas de gestión del riesgo en un hotel, ¿qué acción corresponde con "Disminución"?</p>
+            <div class="options">
+                <label><input type="radio" name="p4" value="a"> a) Contratar un seguro de responsabilidad civil.</label>
+                <label><input type="radio" name="p4" value="b"> b) Tomar medidas de protección.</label>
+                <label><input type="radio" name="p4" value="c"> c) Aislar el riesgo o buscar soluciones definitivas.</label>
+                <label><input type="radio" name="p4" value="d"> d) Asumir la situación tomando medidas de actuación directas.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> En la gestión del riesgo, la categoría "Disminución" se corresponde textualmente con "tomar medidas de protección".</div>
+        </div>
+
+        <!-- P5 -->
+        <div class="question" data-answer="b" id="q5">
+            <p>5. Dentro de las formas de gestión del riesgo, ¿a qué categoría corresponde la acción de "Contratar seguros"?</p>
+            <div class="options">
+                <label><input type="radio" name="p5" value="a"> a) Disminución.</label>
+                <label><input type="radio" name="p5" value="b"> b) Delegación.</label>
+                <label><input type="radio" name="p5" value="c"> c) Afrontar.</label>
+                <label><input type="radio" name="p5" value="d"> d) Eliminar.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> La acción de contratar seguros se encuadra en la gestión del riesgo bajo la denominación de "Delegación".</div>
+        </div>
+
+        <!-- P6 -->
+        <div class="question" data-answer="c" id="q6">
+            <p>6. En la terminología propia del contrato de seguro, ¿cómo se clasifica a la persona física o jurídica beneficiaria de las condiciones del contrato?</p>
+            <div class="options">
+                <label><input type="radio" name="p6" value="a"> a) Asegurador.</label>
+                <label><input type="radio" name="p6" value="b"> b) Tomador.</label>
+                <label><input type="radio" name="p6" value="c"> c) Asegurado.</label>
+                <label><input type="radio" name="p6" value="d"> d) Prima.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> En la terminología del contrato de seguro, el "Asegurado" es la persona que se encuentra beneficiada de las condiciones del contrato.</div>
+        </div>
+
+        <!-- P7 -->
+        <div class="question" data-answer="b" id="q7">
+            <p>7. En la terminología del seguro, ¿qué elemento se define textualmente como "el precio del seguro"?</p>
+            <div class="options">
+                <label><input type="radio" name="p7" value="a"> a) La Póliza.</label>
+                <label><input type="radio" name="p7" value="b"> b) La Prima.</label>
+                <label><input type="radio" name="p7" value="c"> c) La Cobertura.</label>
+                <label><input type="radio" name="p7" value="d"> d) El Siniestro.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> La "Prima" se define dentro de los términos del seguro como el precio del seguro.</div>
+        </div>
+
+        <!-- P8 -->
+        <div class="question" data-answer="b" id="q8">
+            <p>8. Dentro de las medidas de seguridad en accesos, las tarjetas de cerradura electrónica se diferencian de las llaves mecánicas porque:</p>
+            <div class="options">
+                <label><input type="radio" name="p8" value="a"> a) Se entregan permanentemente al cliente para todas sus futuras estancias.</label>
+                <label><input type="radio" name="p8" value="b"> b) Se configuran en recepción para el tiempo exacto de la reserva y son muy difíciles de duplicar.</label>
+                <label><input type="radio" name="p8" value="c"> c) Solo pueden ser programadas por la empresa de seguridad externa.</label>
+                <label><input type="radio" name="p8" value="d"> d) No permiten registrar el horario de entrada a la habitación.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Las cerraduras electrónicas utilizan tarjetas que se reconfiguran por la recepción para la duración de la reserva y resultan muy difíciles de duplicar.</div>
+        </div>
+
+        <!-- P9 -->
+        <div class="question" data-answer="b" id="q9">
+            <p>9. ¿A qué categoría de personal está restringida la posesión de las llaves maestras en un hotel?</p>
+            <div class="options">
+                <label><input type="radio" name="p9" value="a"> a) Recepcionistas y personal de mantenimiento.</label>
+                <label><input type="radio" name="p9" value="b"> b) Gobernanta y dirección.</label>
+                <label><input type="radio" name="p9" value="c"> c) Vigilantes de seguridad privada únicamente.</label>
+                <label><input type="radio" name="p9" value="d"> d) Todo el personal del turno de noche.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> El texto establece que las tarjetas o llaves maestras están únicamente en posesión de la gobernanta y de la dirección.</div>
+        </div>
+
+        <!-- P10 -->
+        <div class="question" data-answer="b" id="q10">
+            <p>10. ¿Cómo se clasifica el sistema de seguridad que filmando en lugares estratégicos transmite imágenes a los monitores de la centralita de vigilancia?</p>
+            <div class="options">
+                <label><input type="radio" name="p10" value="a"> a) Central de alarmas.</label>
+                <label><input type="radio" name="p10" value="b"> b) Sistema de cámaras de seguridad / Circuito cerrado.</label>
+                <label><input type="radio" name="p10" value="c"> c) Botón antipánico.</label>
+                <label><input type="radio" name="p10" value="d"> d) Termovelocímetro.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> El sistema de cámaras de seguridad comprende cámaras distribuidas que filman y transmiten imágenes a los monitores de la centralita de vigilancia.</div>
+        </div>
+
+        <!-- P11 -->
+        <div class="question" data-answer="b" id="q11">
+            <p>11. Al clasificar las cajas fuertes de un hotel, las situadas en las habitaciones de hoteles de cuatro estrellas o más se caracterizan por:</p>
+            <div class="options">
+                <label><input type="radio" name="p11" value="a"> a) Ser de apertura obligatoria mediante doble llave física.</label>
+                <label><input type="radio" name="p11" value="b"> b) Funcionar por un código numérico que solo conoce el cliente y reducir la responsabilidad del hotel por robo.</label>
+                <label><input type="radio" name="p11" value="c"> c) Estar conectadas directamente con el parque de bomberos.</label>
+                <label><input type="radio" name="p11" value="d"> d) Ser de responsabilidad ilimitada para la empresa hotelera.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Las cajas fuertes de las habitaciones abren con un código numérico que conoce solo el cliente y reducen la responsabilidad del hotel por robo.</div>
+        </div>
+
+        <!-- P12 -->
+        <div class="question" data-answer="a" id="q12">
+            <p>12. En la clasificación de cajas fuertes, las situadas en recepción se distinguen porque:</p>
+            <div class="options">
+                <label><input type="radio" name="p12" value="a"> a) Utilizan habitualmente la doble llave como medida de seguridad y el hotel es totalmente responsable en caso de robo.</label>
+                <label><input type="radio" name="p12" value="b"> b) Son de uso exclusivo de la gobernanta.</label>
+                <label><input type="radio" name="p12" value="c"> c) Tienen un código alfanumérico que cambia cada 24 horas.</label>
+                <label><input type="radio" name="p12" value="d"> d) Eximen totalmente al hotel de cualquier tipo de responsabilidad civil.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> En las cajas de recepción el hotel es totalmente responsable en caso de robo y habitualmente utilizan la doble llave como medida de seguridad.</div>
+        </div>
+
+        <!-- P13 -->
+        <div class="question" data-answer="b" id="q13">
+            <p>13. Dentro de las instalaciones de emergencia, el generador eléctrico tiene como función principal:</p>
+            <div class="options">
+                <label><input type="radio" name="p13" value="a"> a) Suministrar energía a la cocina de gas en caso de corte.</label>
+                <label><input type="radio" name="p13" value="b"> b) Alimentar el alumbrado de emergencia dando autonomía de al menos una hora.</label>
+                <label><input type="radio" name="p13" value="c"> c) Mantener en funcionamiento las escaleras mecánicas durante la evacuación.</label>
+                <label><input type="radio" name="p13" value="d"> d) Dar energía ilimitada a los sistemas de climatización de las habitaciones.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> El generador da energía al alumbrado de emergencia con una autonomía garantizada de al menos una hora.</div>
+        </div>
+
+        <!-- P14 -->
+        <div class="question" data-answer="b" id="q14">
+            <p>14. Según la normativa sobre prevención de incendios en establecimientos turísticos (Orden de 25 de septiembre de 1979), la indicación del aforo máximo debe ubicarse obligatoriamente:</p>
+            <div class="options">
+                <label><input type="radio" name="p14" value="a"> a) En la puerta de entrada principal del hotel.</label>
+                <label><input type="radio" name="p14" value="b"> b) A la entrada de las propias zonas comunes.</label>
+                <label><input type="radio" name="p14" value="c"> c) En el interior del cuadro eléctrico principal.</label>
+                <label><input type="radio" name="p14" value="d"> d) En el reverso del plano de evacuación de las habitaciones.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Según las medidas de prevención contra incendios, la indicación del aforo máximo debe situarse a la entrada de las zonas comunes.</div>
+        </div>
+
+        <!-- P15 -->
+        <div class="question" data-answer="b" id="q15">
+            <p>15. ¿Qué elemento de prevención contra incendios debe fijarse en la puerta de la habitación o en su proximidad?</p>
+            <div class="options">
+                <label><input type="radio" name="p15" value="a"> a) El presupuesto de la póliza de seguros.</label>
+                <label><input type="radio" name="p15" value="b"> b) Un plano reducido de información al cliente con itinerarios, salidas y medios de extinción.</label>
+                <label><input type="radio" name="p15" value="c"> c) El manual completo de actuación de la gobernanta.</label>
+                <label><input type="radio" name="p15" value="d"> d) La lista con los nombres de todos los empleados del turno.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Debe fijarse en la puerta de la habitación o su proximidad un plano de cada planta reduciendo la información para el cliente con salidas, itinerarios y medios de extinción.</div>
+        </div>
+
+        <!-- P16 -->
+        <div class="question" data-answer="b" id="q16">
+            <p>16. ¿Qué medida de prevención específica se exige a los conductos de las canalizaciones de servicio entre pisos en un hotel?</p>
+            <div class="options">
+                <label><input type="radio" name="p16" value="a"> a) Estar totalmente abiertos para ventilación de emergencia.</label>
+                <label><input type="radio" name="p16" value="b"> b) Estar convenientemente sellados para evitar el paso de humo y gases.</label>
+                <label><input type="radio" name="p16" value="c"> c) Contener mangueras BIE en su interior.</label>
+                <label><input type="radio" name="p16" value="d"> d) Disponer de altavoces de alarma acústica.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Las canalizaciones de servicio a las habitaciones deben estar convenientemente selladas entre pisos para evitar el paso de humo y gases.</div>
+        </div>
+
+        <!-- P17 -->
+        <div class="question" data-answer="c" id="q17">
+            <p>17. En la cocina de un hotel, para apagar un fuego provocado por aceite ardiendo, ¿qué medio de extinción debe utilizarse?</p>
+            <div class="options">
+                <label><input type="radio" name="p17" value="a"> a) Agua a presión de la BIE.</label>
+                <label><input type="radio" name="p17" value="b"> b) Extintores de dióxido de carbono (CO2).</label>
+                <label><input type="radio" name="p17" value="c"> c) Extintores de espuma.</label>
+                <label><input type="radio" name="p17" value="d"> d) Mantas de plástico convencional.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> El fuego de aceite en cocinas no se puede apagar con agua ni CO2, sino con extintores de espuma.</div>
+        </div>
+
+        <!-- P18 -->
+        <div class="question" data-answer="c" id="q18">
+            <p>18. En la clasificación de los elementos del plan de autoprotección, las puertas de la zona de calderas deben clasificarse como cortafuegos con una resistencia de:</p>
+            <div class="options">
+                <label><input type="radio" name="p18" value="a"> a) Hasta 30 minutos.</label>
+                <label><input type="radio" name="p18" value="b"> b) Hasta 1 hora.</label>
+                <label><input type="radio" name="p18" value="c"> c) Hasta dos horas.</label>
+                <label><input type="radio" name="p18" value="d"> d) Hasta 4 horas.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> La normativa exige que las puertas de la zona de calderas sean cortafuegos con una resistencia de hasta dos horas.</div>
+        </div>
+
+        <!-- P19 -->
+        <div class="question" data-answer="b" id="q19">
+            <p>19. Relacione el concepto de "Prevención" contra incendios con su definición correcta:</p>
+            <div class="options">
+                <label><input type="radio" name="p19" value="a"> a) Trata de evitar la propagación y las consecuencias del incendio una vez iniciado.</label>
+                <label><input type="radio" name="p19" value="b"> b) Evita el inicio del fuego eliminando uno o más factores del tetraedro/triángulo del fuego.</label>
+                <label><input type="radio" name="p19" value="c"> c) Conjunto de actuaciones de los bomberos cuando llegan al establecimiento.</label>
+                <label><input type="radio" name="p19" value="d"> d) Protocolo de reclamación del seguro tras producirse un siniestro.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> La prevención es el conjunto de medidas que evita el inicio del fuego eliminando uno o más factores.</div>
+        </div>
+
+        <!-- P20 -->
+        <div class="question" data-answer="b" id="q20">
+            <p>20. Relacione el concepto de "Protección" contra incendios con su definición correcta:</p>
+            <div class="options">
+                <label><input type="radio" name="p20" value="a"> a) Evita el inicio del fuego eliminando los factores de riesgo.</label>
+                <label><input type="radio" name="p20" value="b"> b) Trata de evitar la propagación y las consecuencias del incendio.</label>
+                <label><input type="radio" name="p20" value="c"> c) Formación teórica impartida anualmente a los clientes del hotel.</label>
+                <label><input type="radio" name="p20" value="d"> d) Descodificación de las llaves maestras en recepción.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> La protección abarca las medidas destinadas a evitar la propagación y limitar las consecuencias del incendio.</div>
+        </div>
+
+        <!-- P21 -->
+        <div class="question" data-answer="b" id="q21">
+            <p>21. ¿Dentro de qué categoría de protección contra incendios se incluye el uso de materiales incombustibles en escaleras, huecos de ascensores y puertas cortafuegos?</p>
+            <div class="options">
+                <label><input type="radio" name="p21" value="a"> a) Protección activa.</label>
+                <label><input type="radio" name="p21" value="b"> b) Protección estructural.</label>
+                <label><input type="radio" name="p21" value="c"> c) Protección manual.</label>
+                <label><input type="radio" name="p21" value="d"> d) Protección evaporativa.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> La protección estructural se consigue mediante el adecuado comportamiento de materiales constructivos incombustibles y puertas cortafuegos.</div>
+        </div>
+
+        <!-- P22 -->
+        <div class="question" data-answer="b" id="q22">
+            <p>22. En la clasificación de detectores de incendios, ¿qué dispositivo mide la temperatura y es el más recomendado para zonas donde pueda haber humo que no provenga de un fuego?</p>
+            <div class="options">
+                <label><input type="radio" name="p22" value="a"> a) Detector óptico de humo.</label>
+                <label><input type="radio" name="p22" value="b"> b) Termovelocímetro o detector térmico.</label>
+                <label><input type="radio" name="p22" value="c"> c) Detector de gas.</label>
+                <label><input type="radio" name="p22" value="d"> d) Pulsador manual de cristal rotatorio.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> El termovelocímetro o detector térmico mide la temperatura y se recomienda para zonas con presencia habitual de humo no procedente de fuego.</div>
+        </div>
+
+        <!-- P23 -->
+        <div class="question" data-answer="a" id="q23">
+            <p>23. En la clasificación de detectores, ¿cuál detecta el humo con rapidez permitiendo actuar antes de que las llamas se propaguen y se usa en fuegos eléctricos?</p>
+            <div class="options">
+                <label><input type="radio" name="p23" value="a"> a) Detector óptico de humo o fotoeléctrico.</label>
+                <label><input type="radio" name="p23" value="b"> b) Termovelocímetro.</label>
+                <label><input type="radio" name="p23" value="c"> c) Detector de calor para cocinas.</label>
+                <label><input type="radio" name="p23" value="d"> d) Detector de fuga de combustible.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> El detector óptico o fotoeléctrico detecta el humo rápidamente y se indica para fuegos originados por electricidad.</div>
+        </div>
+
+        <!-- P24 -->
+        <div class="question" data-answer="b" id="q24">
+            <p>24. ¿Qué tipo de detector está diseñado para instalarse en cocinas en zonas donde la alarma de humo no se puede utilizar?</p>
+            <div class="options">
+                <label><input type="radio" name="p24" value="a"> a) Detector óptico.</label>
+                <label><input type="radio" name="p24" value="b"> b) Detector de calor.</label>
+                <label><input type="radio" name="p24" value="c"> c) Detector iónico de ambiente.</label>
+                <label><input type="radio" name="p24" value="d"> d) Manta apaga fuegos.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> El detector de calor se coloca en las cocinas, en zonas donde la alarma de humo no puede utilizarse.</div>
+        </div>
+
+        <!-- P25 -->
+        <div class="question" data-answer="b" id="q25">
+            <p>25. ¿Qué acción realiza automáticamente un detector de gas al identificar una fuga en la instalación?</p>
+            <div class="options">
+                <label><input type="radio" name="p25" value="a"> a) Enciende las luces de emergencia del hall.</label>
+                <label><input type="radio" name="p25" value="b"> b) Cierra la llave de paso del gas.</label>
+                <label><input type="radio" name="p25" value="c"> c) Descodifica las tarjetas de las habitaciones.</label>
+                <label><input type="radio" name="p25" value="d"> d) Hace sonar la sirena de la piscina.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> El detector de gas ante una fuga cierra la llave de paso de suministro automáticamente.</div>
+        </div>
+
+        <!-- P26 -->
+        <div class="question" data-answer="b" id="q26">
+            <p>26. Dentro de las vías de evacuación de un hotel, ¿cómo se clasifican los ascensores y las escaleras mecánicas?</p>
+            <div class="options">
+                <label><input type="radio" name="p26" value="a"> a) Medios de evacuación de preferencia alta.</label>
+                <label><input type="radio" name="p26" value="b"> b) Medios no considerados como vías de evacuación.</label>
+                <label><input type="radio" name="p26" value="c"> c) Medios de evacuación exclusivos para personal.</label>
+                <label><input type="radio" name="p26" value="d"> d) Vías de evacuación secundaria para casos de humo.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> En los procedimientos de evacuación de edificios, no se consideran ascensores y escaleras mecánicas como medios de evacuación.</div>
+        </div>
+
+        <!-- P27 -->
+        <div class="question" data-answer="b" id="q27">
+            <p>27. En la clasificación de extintores portátiles, ¿para qué tipo de fuegos están indicados los extintores a base de agua?</p>
+            <div class="options">
+                <label><input type="radio" name="p27" value="a"> a) Fuegos de aceites de cocina y grasas animales.</label>
+                <label><input type="radio" name="p27" value="b"> b) Fuegos que involucran materiales orgánicos sólidos (madera, cartón, textiles...).</label>
+                <label><input type="radio" name="p27" value="c"> c) Fuegos en equipos eléctricos bajo tensión superior a 1000V.</label>
+                <label><input type="radio" name="p27" value="d"> d) Fuegos de metales alcalinos en combustión violenta.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Los extintores a base de agua se utilizan para fuegos que involucran materiales orgánicos sólidos (madera, cartón, textiles...).</div>
+        </div>
+
+        <!-- P28 -->
+        <div class="question" data-answer="b" id="q28">
+            <p>28. Los extintores de espuma más usuales utilizan AFFF. ¿Para qué tipo de combustibles es apta esta sustancia?</p>
+            <div class="options">
+                <label><input type="radio" name="p28" value="a"> a) Únicamente para instalaciones informáticas.</label>
+                <label><input type="radio" name="p28" value="b"> b) Para hidrocarburos, materiales orgánicos sólidos y líquidos inflamables.</label>
+                <label><input type="radio" name="p28" value="c"> c) Para metales raros e hidruros metálicos.</label>
+                <label><input type="radio" name="p28" value="d"> d) Exclusivamente para fuegos originados por gas natural.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> La espuma AFFF es apta para fuegos con hidrocarburos, materiales orgánicos sólidos y líquidos inflamables.</div>
+        </div>
+
+        <!-- P29 -->
+        <div class="question" data-answer="a" id="q29">
+            <p>29. En la clasificación de extintores, los de Dióxido de Carbono (CO2) se caracterizan por ser idóneos para:</p>
+            <div class="options">
+                <label><input type="radio" name="p29" value="a"> a) Fuegos que involucran líquidos inflamables y equipos eléctricos.</label>
+                <label><input type="radio" name="p29" value="b"> b) Fuegos de madera y papel en exteriores.</label>
+                <label><input type="radio" name="p29" value="c"> c) Fuegos de metales alcalinos.</label>
+                <label><input type="radio" name="p29" value="d"> d) Sustituir el agua de las BIEs.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Los extintores de CO2 se emplean en fuegos con líquidos inflamables y equipos eléctricos.</div>
+        </div>
+
+        <!-- P30 -->
+        <div class="question" data-answer="b" id="q30">
+            <p>30. ¿Qué característica diferenciadora presentan los extintores a base de compuestos reemplazantes de los halógenos?</p>
+            <div class="options">
+                <label><input type="radio" name="p30" value="a"> a) Dejan un residuo de polvo blanco muy espeso.</label>
+                <label><input type="radio" name="p30" value="b"> b) Son agentes limpios que no dejan ningún residuo y son aptos para líquidos inflamables, equipos eléctricos y sólidos.</label>
+                <label><input type="radio" name="p30" value="c"> c) Están prohibidos por dañar la capa de ozono.</label>
+                <label><input type="radio" name="p30" value="d"> d) Solo pueden ser utilizados por el servicio de limpieza.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Los compuestos reemplazantes de halógenos son agentes limpios que no dejan ningún residuo.</div>
+        </div>
+
+        <!-- P31 -->
+        <div class="question" data-answer="b" id="q31">
+            <p>31. ¿Qué tipo de extintores se encuentran expresamente PROHIBIDOS por la normativa debido a su impacto destructivo en la capa de ozono?</p>
+            <div class="options">
+                <label><input type="radio" name="p31" value="a"> a) Extintores a base de polvo polivalente ABC.</label>
+                <label><input type="radio" name="p31" value="b"> b) Extintores a base de compuestos gas halón.</label>
+                <label><input type="radio" name="p31" value="c"> c) Extintores de dióxido de carbono (CO2).</label>
+                <label><input type="radio" name="p31" value="d"> d) Extintores de agua pulverizada.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Los extintores a base de compuestos de gas halón están prohibidos por atacar la capa de ozono.</div>
+        </div>
+
+        <!-- P32 -->
+        <div class="question" data-answer="b" id="q32">
+            <p>32. ¿Cómo actúa el tejido ignífugo de una manta apaga fuegos para extinguir un fuego pequeño?</p>
+            <div class="options">
+                <label><input type="radio" name="p32" value="a"> a) Por enfriamiento térmico directo.</label>
+                <label><input type="radio" name="p32" value="b"> b) Por falta de oxígeno (sofocación) sin causar suciedad a su alrededor.</label>
+                <label><input type="radio" name="p32" value="c"> c) Por dispersión química de gas halón.</label>
+                <label><input type="radio" name="p32" value="d"> d) Por reacción alcalina con el combustible.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> La manta apaga fuegos extingue el fuego por falta de oxígeno (sofocación) sin causar suciedad a su alrededor.</div>
+        </div>
+
+        <!-- P33 -->
+        <div class="question" data-answer="b" id="q33">
+            <p>33. En la clasificación de equipos fijos contra incendios, la Boca de Incendios Equipada (BIE) se define como:</p>
+            <div class="options">
+                <label><input type="radio" name="p33" value="a"> a) Un extintor portátil de gran capacidad montado sobre ruedas.</label>
+                <label><input type="radio" name="p33" value="b"> b) Un equipo dispuesto en la pared y conectado al abastecimiento de agua, compuesto por manguera, válvula, boquilla y devanadera.</label>
+                <label><input type="radio" name="p33" value="c"> c) Una tubería vacía de uso exclusivo para los bomberos situada en la fachada.</label>
+                <label><input type="radio" name="p33" value="d"> d) Un rociador automático de techo activado por calor.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> La BIE es un equipo fijo de pared conectado a la red de agua, provisto de manguera, válvula, boquilla y devanadera.</div>
+        </div>
+
+        <!-- P34 -->
+        <div class="question" data-answer="b" id="q34">
+            <p>34. ¿Qué agente extintor utiliza la BIE y qué limitación implica?</p>
+            <div class="options">
+                <label><input type="radio" name="p34" value="a"> a) Utiliza polvo químico y no puede usarse en sólidos.</label>
+                <label><input type="radio" name="p34" value="b"> b) Utiliza agua y por tanto no puede utilizarse en cualquier tipo de incendio (ej. eléctrico o aceite).</label>
+                <label><input type="radio" name="p34" value="c"> c) Utiliza CO2 a -79 °C y exige guantes térmicos.</label>
+                <label><input type="radio" name="p34" value="d"> d) Utiliza gas halón y requiere evacuación previa de la planta.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Al ser el agua su agente extintor, la BIE no se puede utilizar en cualquier tipo de incendio.</div>
+        </div>
+
+        <!-- P35 -->
+        <div class="question" data-answer="b" id="q35">
+            <p>35. En la clasificación de instalaciones fijas, ¿qué diferencia a la "Columna seca" de la "Columna húmeda"?</p>
+            <div class="options">
+                <label><input type="radio" name="p35" value="a"> a) La columna seca lleva agua a presión permanente y la húmeda está vacía.</label>
+                <label><input type="radio" name="p35" value="b"> b) La columna seca es una conducción vacía para conexión de los bomberos; la columna húmeda suministra gran cantidad de agua en poco tiempo.</label>
+                <label><input type="radio" name="p35" value="c"> c) La columna seca se ubica en las cocinas y la húmeda en la terraza.</label>
+                <label><input type="radio" name="p35" value="d"> d) La columna seca la utiliza el cliente y la húmeda la gobernanta.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> La columna seca es una conducción vacía de agua; la columna húmeda suministra un gran caudal de agua en poco tiempo.</div>
+        </div>
+
+        <!-- P36 -->
+        <div class="question" data-answer="c" id="q36">
+            <p>36. Respecto al uso de las columnas secas y húmedas, ambas se clasifican como instalaciones:</p>
+            <div class="options">
+                <label><input type="radio" name="p36" value="a"> a) De uso público para todos los clientes del hotel.</label>
+                <label><input type="radio" name="p36" value="b"> b) De uso exclusivo del personal de recepción.</label>
+                <label><input type="radio" name="p36" value="c"> c) De uso exclusivo de los bomberos.</label>
+                <label><input type="radio" name="p36" value="d"> d) De uso exclusivo de las empresas de mantenimiento eléctrico.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Tanto las columnas secas como las húmedas se clasifican como instalaciones de uso exclusivo de los bomberos.</div>
+        </div>
+
+        <!-- P37 -->
+        <div class="question" data-answer="b" id="q37">
+            <p>37. ¿Cómo se clasifican los rociadores automáticos de agua (sprinklers) dentro de los equipos de protección?</p>
+            <div class="options">
+                <label><input type="radio" name="p37" value="a"> a) Equipos portátiles de extinción manual.</label>
+                <label><input type="radio" name="p37" value="b"> b) Equipos fijos que permiten detectar y apagar o controlar el fuego conectados a la red de agua.</label>
+                <label><input type="radio" name="p37" value="c"> c) Dispositivos de detección de fugas de gas.</label>
+                <label><input type="radio" name="p37" value="d"> d) Equipos de ventilación para evacuación de humos.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Los rociadores automáticos (sprinklers) son equipos fijos conectados al agua que detectan y apagan/controlan el fuego.</div>
+        </div>
+
+        <!-- P38 -->
+        <div class="question" data-answer="b" id="q38">
+            <p>38. Dentro del Plan de Emergencia, ¿cuál es la función asignada al "Jefe de Evacuación"?</p>
+            <div class="options">
+                <label><input type="radio" name="p38" value="a"> a) Atender las llamadas telefónicas de los clientes durante la emergencia.</label>
+                <label><input type="radio" name="p38" value="b"> b) Encargarse de organizar la evacuación, mantener la calma e intentar desalojar el edificio lo más rápido posible.</label>
+                <label><input type="radio" name="p38" value="c"> c) Manejar las mangueras BIE en el foco del incendio.</label>
+                <label><input type="radio" name="p38" value="d"> d) Revisar la contabilidad de la caja fuerte de recepción.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> El jefe de evacuación se nombra para organizar la evacuación, mantener la calma y evacuar el edificio lo más rápido posible.</div>
+        </div>
+
+        <!-- P39 -->
+        <div class="question" data-answer="b" id="q39">
+            <p>39. ¿Cómo se clasifica el "Manual de Autoprotección para el Desarrollo del Plan de Emergencia" (Orden 29-11-1984) según su exigencia legal?</p>
+            <div class="options">
+                <label><input type="radio" name="p39" value="a"> a) Norma de estricto cumplimiento obligatorio sancionable por la policía.</label>
+                <label><input type="radio" name="p39" value="b"> b) Guía de referencia para la elaboración de planes de emergencia (no de obligado cumplimiento).</label>
+                <label><input type="radio" name="p39" value="c"> c) Reglamento interno aplicable solo a hoteles de una estrella.</label>
+                <label><input type="radio" name="p39" value="d"> d) Anexo técnico de la Póliza de Seguros de Incendios.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> El Manual de Autoprotección (Orden 29-11-1984) sirve como guía de referencia para elaborar planes de emergencia, no siendo de obligado cumplimiento.</div>
+        </div>
+
+        <!-- P40 -->
+        <div class="question" data-answer="b" id="q40">
+            <p>40. En el protocolo de evacuación para el personal del hotel, ¿qué posición debe ocupar este respecto a la salida de los clientes?</p>
+            <div class="options">
+                <label><input type="radio" name="p40" value="a"> a) Salir en primer lugar para abrir las puertas exteriores.</label>
+                <label><input type="radio" name="p40" value="b"> b) Ser el último en salir, coordinando y facilitando en todo momento la evacuación.</label>
+                <label><input type="radio" name="p40" value="c"> c) Evacuar junto con los clientes utilizando los ascensores de servicio.</label>
+                <label><input type="radio" name="p40" value="d"> d) Salir inmediatamente al sonar la alarma sin comprobar las habitaciones.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> El personal del hotel debe ser el último en salir, coordinando y facilitando la evacuación de los clientes.</div>
+        </div>
+
+        <!-- P41 -->
+        <div class="question" data-answer="b" id="q41">
+            <p>41. En la clasificación de riesgos de robo en recepción, ¿qué función cumple el "Botón antipánico"?</p>
+            <div class="options">
+                <label><input type="radio" name="p41" value="a"> a) Activar la sirena general de evacuación en todo el edificio.</label>
+                <label><input type="radio" name="p41" value="b"> b) Activar silenciosamente la alarma de emergencia por robo en la central de seguridad contratada.</label>
+                <label><input type="radio" name="p41" value="c"> c) Desbloquear las puertas de la zona de calderas.</label>
+                <label><input type="radio" name="p41" value="d"> d) Borrar las bases de datos de los ordenadores de recepción.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> El botón antipánico activa de forma silenciosa la alarma de emergencia por robo en la central de seguridad contratada.</div>
+        </div>
+
+        <!-- P42 -->
+        <div class="question" data-answer="b" id="q42">
+            <p>42. ¿Qué procedimiento sigue la central de seguridad tras recibir la señal del botón antipánico para descartar una falsa alarma?</p>
+            <div class="options">
+                <label><input type="radio" name="p42" value="a"> a) Enviar inmediatamente a los bomberos al hotel.</label>
+                <label><input type="radio" name="p42" value="b"> b) Contactar con el hotel para solicitar la contraseña a la persona que atienda el teléfono.</label>
+                <label><input type="radio" name="p42" value="c"> c) Desconectar la alarma durante 15 minutos.</label>
+                <label><input type="radio" name="p42" value="d"> d) Publicar una alerta en la página web del establecimiento.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> La central llama al hotel y solicita la contraseña a la persona que atiende para verificar la veracidad del aviso.</div>
+        </div>
+
+        <!-- P43 -->
+        <div class="question" data-answer="b" id="q43">
+            <p>43. La regulación de la obligatoriedad de socorrista en las piscinas de los hoteles se clasifica competencialmente como:</p>
+            <div class="options">
+                <label><input type="radio" name="p43" value="a"> a) Competencia estatal uniforme del Ministerio de Sanidad.</label>
+                <label><input type="radio" name="p43" value="b"> b) Competencia regulada por cada Comunidad Autónoma.</label>
+                <label><input type="radio" name="p43" value="c"> c) Competencia exclusiva de la Comisión Europea.</label>
+                <label><input type="radio" name="p43" value="d"> d) Normativa de libre elección por el director del hotel.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> La obligatoriedad o no de disponer de socorrista está regulada normativamente por cada Comunidad Autónoma.</div>
+        </div>
+
+        <!-- P44 -->
+        <div class="question" data-answer="b" id="q44">
+            <p>44. Según el Decreto de piscinas de uso colectivo de la Comunidad de Madrid, ¿qué parámetro técnico exime a una piscina hotelera de la obligación de disponer de socorrista?</p>
+            <div class="options">
+                <label><input type="radio" name="p44" value="a"> a) Que la profundidad no supere los 2 metros.</label>
+                <label><input type="radio" name="p44" value="b"> b) Que la superficie de agua no sea superior a 240 metros cuadrados.</label>
+                <label><input type="radio" name="p44" value="c"> c) Que el hotel tenga menos de 50 habitaciones.</label>
+                <label><input type="radio" name="p44" value="d"> d) Que la piscina permanezca cerrada durante la noche.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> En Madrid no se exige socorrista en piscinas cuya superficie de agua no sea superior a 240 m².</div>
+        </div>
+
+        <!-- P45 -->
+        <div class="question" data-answer="b" id="q45">
+            <p>45. ¿A qué tipo de establecimientos se aplica el ámbito de la Recomendación de la Unión Europea de 1986 sobre protección contra incendios en hoteles?</p>
+            <div class="options">
+                <label><input type="radio" name="p45" value="a"> a) Solo a hoteles de categoría 5 estrellas gran lujo.</label>
+                <label><input type="radio" name="p45" value="b"> b) A establecimientos bajo la denominación de hotel, pensión, albergue, etc., que ofrezcan alojamiento al menos a 20 huéspedes de pago no permanentes.</label>
+                <label><input type="radio" name="p45" value="c"> c) Exclusivamente a alojamientos turísticos de zonas de montaña.</label>
+                <label><input type="radio" name="p45" value="d"> d) A residencias de estudiantes de titularidad pública.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Aplica a establecimientos (hoteles, pensiones, albergues...) con capacidad mínima de 20 huéspedes de pago no permanentes.</div>
+        </div>
+
+        <!-- P46 -->
+        <div class="question" data-answer="b" id="q46">
+            <p>46. En la estructura normativa española de incendios, relacione la norma "Real Decreto 2059/1981 de 10 de abril" con su objeto de regulación:</p>
+            <div class="options">
+                <label><input type="radio" name="p46" value="a"> a) Prevención de incendios en establecimientos turísticos.</label>
+                <label><input type="radio" name="p46" value="b"> b) Condiciones de protección contra incendios en los edificios.</label>
+                <label><input type="radio" name="p46" value="c"> c) Reglamento técnico-sanitario de piscinas colectivas.</label>
+                <label><input type="radio" name="p46" value="d"> d) Formación de vigilantes de seguridad privada.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> El Real Decreto 2059/1981 regula las condiciones de protección contra incendios en los edificios.</div>
+        </div>
+
+        <!-- P47 -->
+        <div class="question" data-answer="b" id="q47">
+            <p>47. En la estructura normativa, relacione la "Orden del Ministerio de Comercio y Turismo de 31 de marzo de 1980" con su objeto:</p>
+            <div class="options">
+                <label><input type="radio" name="p47" value="a"> a) Condición de protección contra incendios en edificios.</label>
+                <label><input type="radio" name="p47" value="b"> b) Prevención de incendios en establecimientos turísticos.</label>
+                <label><input type="radio" name="p47" value="c"> c) Convenio sobre el uso de cajas fuertes en habitaciones.</label>
+                <label><input type="radio" name="p47" value="d"> d) Aforo máximo en comedores de hoteles.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> La Orden de 31 de marzo de 1980 regula la prevención de incendios en establecimientos turísticos.</div>
+        </div>
+
+        <!-- P48 -->
+        <div class="question" data-answer="b" id="q48">
+            <p>48. Dentro de la organización departamental del hotel, ¿a qué figura se le atribuye la responsabilidad de diseñar el proceso de limpieza y comunicar desperfectos peligrosos?</p>
+            <div class="options">
+                <label><input type="radio" name="p48" value="a"> a) Director de Seguridad.</label>
+                <label><input type="radio" name="p48" value="b"> b) Gobernanta.</label>
+                <label><input type="radio" name="p48" value="c"> c) Jefe de Mantenimiento.</label>
+                <label><input type="radio" name="p48" value="d"> d) Recepcionista de Noche.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> La Gobernanta es la responsable del diseño del proceso de limpieza de habitaciones y zonas nobles, avisando de desperfectos o riesgos.</div>
+        </div>
+
+        <!-- P49 -->
+        <div class="question" data-answer="b" id="q49">
+            <p>49. En las especificaciones de seguridad para Hospitales y Clínicas, ¿cuál es la característica de clasificación principal que los diferencia de un hotel?</p>
+            <div class="options">
+                <label><input type="radio" name="p49" value="a"> a) Tienen más salidas de emergencia hacia la calle.</label>
+                <label><input type="radio" name="p49" value="b"> b) La mayoría de los pacientes no pueden desalojar el edificio por su propio pie y el centro se divide en zonas según el tipo de paciente.</label>
+                <label><input type="radio" name="p49" value="c"> c) No disponen de extintores portátiles por razones sanitarias.</label>
+                <label><input type="radio" name="p49" value="d"> d) Está permitido el uso de ascensores sin límite durante incendios.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> En hospitales la mayoría de los pacientes no pueden desalojar por sí mismos el edificio y este se divide en zonas según la tipología del paciente.</div>
+        </div>
+
+        <!-- P50 -->
+        <div class="question" data-answer="a" id="q50">
+            <p>50. En la clasificación de normas de protección contra incendios, ¿qué disposición legal regula a los "Alojamientos no turísticos" (residencias, hospitales, etc.)?</p>
+            <div class="options">
+                <label><input type="radio" name="p50" value="a"> a) El Código Técnico de la Edificación.</label>
+                <label><input type="radio" name="p50" value="b"> b) La Orden de 25 de septiembre de 1979 de establecimientos turísticos.</label>
+                <label><input type="radio" name="p50" value="c"> c) El Reglamento Sanitario de Piscinas Colectivas.</label>
+                <label><input type="radio" name="p50" value="d"> d) Las recomendaciones de la Agencia Europea del Medicamento.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Los alojamientos no turísticos se regulan en materia de protección contra incendios a través del Código Técnico de la Edificación.</div>
+        </div>
+
+        <div class="btn-container">
+            <button type="button" onclick="corregirExamen()">Corregir Examen</button>
+            <button type="button" class="btn-reset" onclick="reiniciarExamen()">Reiniciar Test</button>
+        </div>
+    </form>
+
+    <div id="resultado">
+        <h3>Resultado del Simulacro</h3>
+        <p id="textoNota" style="font-size: 20px; font-weight: bold;"></p>
+        <p id="tiempoInvertido" style="font-size: 16px; margin: 5px 0; color: #00796b;"></p>
+        <div class="stats-grid">
+            <div class="stat-item stat-aciertos">Aciertos<span id="numAciertos">0</span></div>
+            <div class="stat-item stat-fallos">Fallos<span id="numFallos">0</span></div>
+            <div class="stat-item stat-blanco">Sin responder<span id="numBlanco">0</span></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    let segundosTotales = 0;
+    let intervaloCronometro = setInterval(actualizarCronometro, 1000);
+    let examenTerminado = false;
+
+    function actualizarCronometro() {
+        if (!examenTerminado) {
+            segundosTotales++;
+            let minutos = Math.floor(segundosTotales / 60);
+            let segundos = segundosTotales % 60;
+            let minFormat = minutos < 10 ? '0' + minutos : minutos;
+            let segFormat = segundos < 10 ? '0' + segundos : segundos;
+            document.getElementById('cronometro').innerText = `⏱️ ${minFormat}:${segFormat}`;
+        }
+    }
+
+    function corregirExamen() {
+        if (examenTerminado) return;
+        examenTerminado = true;
+
+        const questions = document.querySelectorAll('.question');
+        let aciertos = 0;
+        let fallos = 0;
+        let sinResponder = 0;
+        let total = questions.length;
+
+        questions.forEach((q, index) => {
+            const correctAnswer = q.getAttribute('data-answer');
+            const selectedOption = q.querySelector(`input[name="p${index + 1}"]:checked`);
+            const justificacionDiv = q.querySelector('.justificacion');
+            
+            justificacionDiv.style.display = 'block';
+
+            if (selectedOption) {
+                if (selectedOption.value === correctAnswer) {
+                    aciertos++;
+                    q.classList.remove('incorrect');
+                    q.classList.add('correct');
+                } else {
+                    fallos++;
+                    q.classList.remove('correct');
+                    q.classList.add('incorrect');
+                }
+            } else {
+                sinResponder++;
+                q.classList.remove('correct');
+                q.classList.add('incorrect');
+            }
+        });
+
+        const notaFinal = ((aciertos / total) * 10).toFixed(2);
+        
+        let minutos = Math.floor(segundosTotales / 60);
+        let segundos = segundosTotales % 60;
+        let tiempoTexto = minutos > 0 ? `${minutos} minutos y ${segundos} segundos` : `${segundos} segundos`;
+
+        document.getElementById('textoNota').innerText = `Nota Final: ${notaFinal} / 10`;
+        document.getElementById('tiempoInvertido').innerText = `Tiempo empleado: ${tiempoTexto}`;
+        document.getElementById('numAciertos').innerText = aciertos;
+        document.getElementById('numFallos').innerText = fallos;
+        document.getElementById('numBlanco').innerText = sinResponder;
+        
+        const resultadoDiv = document.getElementById('resultado');
+        resultadoDiv.style.display = 'block';
+        resultadoDiv.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function reiniciarExamen() {
+        document.getElementById('quizForm').reset();
+        
+        const questions = document.querySelectorAll('.question');
+        questions.forEach(q => {
+            q.classList.remove('correct', 'incorrect');
+            const justificacionDiv = q.querySelector('.justificacion');
+            justificacionDiv.style.display = 'none';
+        });
+
+        document.getElementById('resultado').style.display = 'none';
+
+        segundosTotales = 0;
+        examenTerminado = false;
+        document.getElementById('cronometro').innerText = `⏱️ 00:00`;
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+</script>
+
+</body>
+</html>
